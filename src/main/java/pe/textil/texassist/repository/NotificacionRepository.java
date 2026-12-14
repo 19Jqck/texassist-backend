@@ -1,0 +1,18 @@
+package pe.textil.texassist.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import pe.textil.texassist.model.Notificacion;
+
+import java.util.List;
+
+public interface NotificacionRepository extends JpaRepository<Notificacion, Long> {
+    List<Notificacion> findTop30ByUsuarioIdOrderByCreadaEnDesc(Long usuarioId);
+    long countByUsuarioIdAndLeidaFalse(Long usuarioId);
+
+    @Modifying
+    @Query("update Notificacion n set n.leida = true where n.usuarioId = :usuarioId and n.leida = false")
+    int marcarTodasLeidas(@Param("usuarioId") Long usuarioId);
+}
